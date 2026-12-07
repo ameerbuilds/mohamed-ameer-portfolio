@@ -146,7 +146,7 @@ export default function Hero() {
               <motion.a
                 key={label}
                 href={href}
-                target={label === "Email" ? undefined : "_blank"}
+                target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
                 whileHover={reduced ? {} : { y: -4, scale: 1.15 }}
@@ -209,5 +209,6 @@ export default function Hero() {
     </section>
   );
 }
+
 
 

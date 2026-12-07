@@ -967,3 +967,104 @@ main {
   }
 }
 
+
+/* Obsidian Communication Hub */
+
+.communication-status {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(69,245,182,.075),
+      transparent 70%
+    ),
+    #141E28;
+}
+
+.communication-card {
+  isolation: isolate;
+
+  --contact-x: 50%;
+  --contact-y: 50%;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.communication-card:hover {
+  border-color: var(--contact-accent);
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.communication-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--contact-x) var(--contact-y),
+    rgba(255,255,255,.075),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.communication-card:hover .communication-spotlight {
+  opacity: 1;
+}
+
+.communication-input {
+  display: block;
+  width: 100%;
+
+  padding: 13px 15px;
+
+  color: #F1F5F9;
+  background: #090E14;
+
+  border: 1px solid #253541;
+  border-radius: 10px;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.communication-input::placeholder {
+  color: #7B8D9E;
+}
+
+.communication-input:focus {
+  outline: none;
+  border-color: #45F5B6;
+
+  box-shadow:
+    0 0 0 3px rgba(69,245,182,.09);
+}
+
+.communication-input[aria-invalid="true"] {
+  border-color: #F87171;
+}
+
+.communication-input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .communication-card,
+  .communication-spotlight,
+  .communication-input {
+    transition: none;
+  }
+
+  .communication-spotlight {
+    display: none;
+  }
+}
+
