@@ -1,146 +1,207 @@
+﻿import { useRef } from "react";
+
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 
 import {
   FaGithub,
   FaLinkedin,
+  FaEnvelope,
   FaWhatsapp,
-  FaArrowUp,
 } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { profile } from "../data/profile";
+
+import {
+  ArrowUp,
+  ArrowUpRight,
+} from "lucide-react";
+
+import { profile } from "../data/profile.js";
+import FooterNetwork from "./FooterNetwork.jsx";
+
+const navigation = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const footerRef = useRef(null);
+  const visible = useInView(footerRef);
+  const reduced = useReducedMotion();
+
+  const socials = [
+    {
+      label: "GitHub",
+      icon: FaGithub,
+      href: profile.github,
+    },
+    {
+      label: "LinkedIn",
+      icon: FaLinkedin,
+      href: profile.linkedin,
+    },
+    {
+      label: "Email",
+      icon: FaEnvelope,
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`,
+    },
+    {
+      label: "WhatsApp",
+      icon: FaWhatsapp,
+      href: `https://wa.me/${profile.whatsapp}`,
+    },
+  ];
+
+  function scrollToTop(event) {
+    event.preventDefault();
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduced ? "instant" : "smooth",
+    });
+  }
 
   return (
-    <footer className="mt-24 border-t border-line bg-panel/70 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-6 py-14">
-        <div className="grid lg:grid-cols-2 gap-12">
+    <footer
+      ref={footerRef}
+      className="infrastructure-footer relative overflow-hidden border-t border-line bg-ink"
+    >
 
-          {/* Left: Profile and Social Links */}
-          <div>
-            <h2 className="font-display text-3xl font-bold mb-4">
-              Mohamed <span className="text-gradient">Ameer</span>
-            </h2>
+      <div className="pointer-events-none absolute inset-0 grid-overlay opacity-30" />
 
-            <p className="text-muted leading-8 max-w-lg text-justify">
-              Aspiring DevOps Engineer with hands-on project experience in
-              Linux system administration, AWS cloud infrastructure, and
-              CI/CD workflows. Passionate about system troubleshooting,
-              reliable deployments, and infrastructure automation while
-              continuously developing practical skills in DevOps and
-              cloud technologies.
-            </p>
+      <div className="footer-ambient-glow" />
 
-            <div className="flex gap-4 mt-8">
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-acid hover:text-black hover:border-acid hover:scale-110 transition-all duration-300"
-              >
-                <FaGithub />
-              </a>
+      <div className="relative mx-auto max-w-7xl px-6 pb-6 pt-10">
 
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-blue-500 hover:text-white hover:border-blue-500 hover:scale-110 transition-all duration-300"
-              >
-                <FaLinkedin />
-              </a>
+        <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-widest">
 
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-red-500 hover:text-white hover:border-red-500 hover:scale-110 transition-all duration-300"
-              >
-                <HiOutlineMail />
-              </a>
+          <span className="text-acid">
+            AMEER / INFRASTRUCTURE
+          </span>
 
-              <a
-                href={`https://wa.me/${profile.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-500 hover:text-white hover:border-green-500 hover:scale-110 transition-all duration-300"
-              >
-                <FaWhatsapp />
-              </a>
-            </div>
-          </div>
+          <span className="flex items-center gap-2 text-acid">
+            <span className="h-2 w-2 rounded-full bg-acid motion-safe:animate-pulse" />
+            OPEN TO WORK
+          </span>
 
-          {/* Right: Quick Links and Areas of Interest */}
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <h3 className="font-semibold text-lg mb-4">
-                Quick Links
-              </h3>
-
-              <div className="flex flex-col gap-3 text-muted">
-                <a href="#home" className="hover:text-acid transition">
-                  Home
-                </a>
-
-                <a href="#about" className="hover:text-acid transition">
-                  About
-                </a>
-
-                <a href="#skills" className="hover:text-acid transition">
-                  Skills
-                </a>
-
-                <a href="#projects" className="hover:text-acid transition">
-                  Projects
-                </a>
-
-                <a href="#resume" className="hover:text-acid transition">
-                  Resume
-                </a>
-
-                <a href="#experience" className="hover:text-acid transition">
-                  Experience
-                </a>
-
-                <a href="#contact" className="hover:text-acid transition">
-                  Contact
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-lg mb-4">
-                Areas of Interest
-              </h3>
-
-              <div className="flex flex-col gap-3 text-muted">
-                <span>🐧 Linux &amp; System Administration</span>
-                <span>☁️ AWS Cloud Computing</span>
-                <span>⚙️ DevOps &amp; CI/CD</span>
-                <span>🐳 Docker &amp; Containerization</span>
-                <span>💻 Web Development with React</span>
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="mt-12 border-t border-line pt-6 flex flex-col md:flex-row justify-between items-center gap-5">
-          <p className="text-sm text-muted">
-            © {year} Mohamed Ameer. Designed &amp; Developed by Mohamed Ameer.
+        <motion.div
+          initial={reduced ? false : {
+            opacity: 0,
+            y: 20,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{ once: true }}
+          transition={{
+            duration: reduced ? 0 : .6,
+          }}
+          className="py-8 text-center"
+        >
+
+          <FooterNetwork running={visible} />
+
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-bone sm:text-4xl">
+            Mohamed <span className="text-acid">Ameer</span>
+          </h2>
+
+          <p className="mt-3 font-mono text-xs tracking-wider text-muted sm:text-sm">
+            LINUX / CLOUD / DEVOPS / AUTOMATION
           </p>
 
+          <p className="mt-4 text-sm font-semibold text-acid">
+            Build. Automate. Improve.
+          </p>
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+
+            {socials.map(social => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  title={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-panel text-muted transition-colors hover:border-acid hover:text-acid"
+                >
+                  <Icon size={19} />
+                </a>
+              );
+            })}
+
+          </div>
+
           <a
-            href="#home"
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-acid text-black font-semibold hover:scale-105 transition-all duration-300"
+            href="#contact"
+            className="btn-outline mt-7 inline-flex items-center gap-2"
           >
-            <FaArrowUp />
-            Back to Top
+            Let's Connect
+            <ArrowUpRight size={16} />
           </a>
+
+        </motion.div>
+
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-x-7 gap-y-4 border-y border-line py-6"
+        >
+
+          {navigation.map(link => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={link.label === "Home" ? scrollToTop : undefined}
+              className="footer-nav-link font-mono text-xs text-muted transition-colors hover:text-acid"
+            >
+              {link.label}
+            </a>
+          ))}
+
+        </nav>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
+
+          <div>
+            <p className="text-xs text-muted">
+              &copy; {new Date().getFullYear()} Mohamed Ameer.
+              All rights reserved.
+            </p>
+
+            <p className="mt-2 font-mono text-[9px] tracking-wider text-muted">
+              ENGINEERED WITH REACT / VITE / FRAMER MOTION
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            data-magnetic
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-panel text-acid hover:border-acid"
+          >
+            <ArrowUp size={18} />
+          </button>
+
         </div>
+
       </div>
+
     </footer>
   );
 }
+
+

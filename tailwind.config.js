@@ -1,32 +1,17 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Main Background
-        ink: '#0F172A',
-
-        // Cards & Sections
-        panel: '#1E293B',
-
-        // Borders
-        line: '#334155',
-
-        // Secondary Text
-        muted: '#CBD5E1',
-
-        // Light Border
-        faint: '#475569',
-
-        // Primary Color (Buttons & Highlights)
-        acid: '#3B82F6',
-
-        // Hover Color
-        coral: '#60A5FA',
-
-        // Main Text
-        bone: '#F8FAFC',
+        ink: '#090E14',
+        panel: '#141E28',
+        line: '#253541',
+        muted: '#A8B8C7',
+        faint: '#7B8D9E',
+        acid: '#45F5B6',
+        coral: '#38BDF8',
+        bone: '#F1F5F9',
       },
 
       fontFamily: {
@@ -37,7 +22,12 @@ export default {
 
       backgroundImage: {
         'grid-fade':
-          'radial-gradient(circle at top, rgba(59,130,246,0.20), transparent 70%)',
+          'radial-gradient(circle at top, rgba(69,245,182,0.10), transparent 70%)',
+      },
+
+      boxShadow: {
+        mint: '0 0 35px rgba(69,245,182,0.15)',
+        cyan: '0 0 35px rgba(56,189,248,0.15)',
       },
     },
   },

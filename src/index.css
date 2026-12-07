@@ -1,452 +1,1153 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Global typography */
+:root {
+  color-scheme: dark;
+  --background: #090E14;
+  --surface: #141E28;
+  --border: #253541;
+  --primary: #45F5B6;
+  --secondary: #38BDF8;
+  --text: #F1F5F9;
+  --muted: #A8B8C7;
+}
+
 html {
   scroll-behavior: smooth;
-  font-size: 18px;
+  font-size: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--background);
 }
 
 body {
   @apply bg-ink text-bone antialiased;
+  margin: 0;
   font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  line-height: 1.8;
+  line-height: 1.75;
   overflow-x: hidden;
 }
 
-/* Paragraphs and readable text */
-p,
-li {
-  font-size: 1rem;
-  line-height: 1.85;
-}
-
-/* Make small Tailwind text classes bigger globally */
-@layer utilities {
-  .text-xs {
-    font-size: 0.95rem !important;
-    line-height: 1.6 !important;
-  }
-
-  .text-sm {
-    font-size: 1.05rem !important;
-    line-height: 1.7 !important;
-  }
-
-  .text-base {
-    font-size: 1.125rem !important;
-    line-height: 1.8 !important;
-  }
-
-  .text-lg {
-    font-size: 1.3rem !important;
-    line-height: 1.8 !important;
-  }
-
-  .text-xl {
-    font-size: 1.5rem !important;
-    line-height: 1.7 !important;
-  }
-
-  .text-2xl {
-    font-size: 1.8rem !important;
-    line-height: 1.4 !important;
-  }
-
-  .text-3xl {
-    font-size: 2.2rem !important;
-    line-height: 1.3 !important;
-  }
-
-  .text-4xl {
-    font-size: 2.7rem !important;
-    line-height: 1.2 !important;
-  }
-
-  .text-5xl {
-    font-size: 3.2rem !important;
-    line-height: 1.15 !important;
-  }
-
-  .text-6xl {
-    font-size: 3.8rem !important;
-    line-height: 1.1 !important;
-  }
-
-  .text-7xl {
-    font-size: 4.3rem !important;
-    line-height: 1.1 !important;
-  }
-
-  .text-8xl {
-    font-size: 4.8rem !important;
-    line-height: 1.05 !important;
-  }
-}
-
-/* Text selection */
 ::selection {
-  background: #3B82F6;
-  color: white;
-}
-
-/* Scrollbar */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #3B82F6 #0F172A;
+  background: var(--primary);
+  color: var(--background);
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F172A;
-  border-radius: 20px;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
-    180deg,
-    #60A5FA 0%,
-    #3B82F6 50%,
-    #2563EB 100%
+    var(--primary),
+    var(--secondary)
   );
   border-radius: 20px;
-  border: 2px solid #0F172A;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    180deg,
-    #93C5FD 0%,
-    #60A5FA 50%,
-    #3B82F6 100%
-  );
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
-}
-
-::-webkit-scrollbar-corner {
-  background: #0F172A;
-}
-
-/* Background grid */
 .grid-overlay {
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(69,245,182,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69,245,182,0.035) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
-/* Gradient text */
 .text-gradient {
-  background: linear-gradient(90deg, #3B82F6, #60A5FA);
+  background: linear-gradient(
+    110deg,
+    #45F5B6,
+    #38BDF8,
+    #45F5B6
+  );
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradient-flow 6s linear infinite;
 }
 
-/* Buttons */
+@keyframes gradient-flow {
+  to {
+    background-position: 200% center;
+  }
+}
+
 .btn-primary {
-  background: #3B82F6;
-  color: white;
-  padding: 16px 32px;
+  background: var(--primary);
+  color: var(--background);
+  padding: 14px 28px;
   border-radius: 12px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  transition: all .3s ease;
-  box-shadow: 0 10px 30px rgba(59,130,246,.35);
+  font-weight: 700;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 0 24px rgba(69,245,182,.15);
 }
 
 .btn-primary:hover {
-  background: #60A5FA;
   transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(69,245,182,.3);
 }
 
 .btn-outline {
-  border: 1px solid #3B82F6;
-  color: #F8FAFC;
-  padding: 16px 32px;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 14px 28px;
   border-radius: 12px;
-  font-size: 1.05rem;
-  transition: all .3s ease;
+  transition: background .3s, color .3s;
 }
 
 .btn-outline:hover {
-  background: #3B82F6;
-  color: white;
+  background: var(--primary);
+  color: var(--background);
 }
 
-/* Cards */
 .card {
-  background: #1E293B;
-  border: 1px solid #334155;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  transition: all .35s ease;
+  transition: border-color .3s, box-shadow .3s;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(59,130,246,.20);
-  border-color: #3B82F6;
+  border-color: var(--primary);
+  box-shadow: 0 0 35px rgba(69,245,182,.1);
 }
 
-/* Images */
 img {
   max-width: 100%;
   display: block;
 }
 
-/* Links */
 a {
-  transition: .3s;
+  transition: color .25s;
 }
 
-/* Sections */
 section {
   position: relative;
   z-index: 2;
+  scroll-margin-top: 100px;
 }
 
-/* Smooth transitions */
-* {
-  transition:
-    background-color .3s ease,
-    color .3s ease,
-    border-color .3s ease;
-}
-
-/* Form readability */
 input,
 textarea,
 select {
   font-family: inherit;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  padding: 12px;
-}
-
-/* Mobile sizing */
-@media (max-width: 640px) {
-  html {
-    font-size: 16px;
-  }
-
-  body {
-    font-size: 16px;
-  }
-
-  p,
-  li {
-    line-height: 1.75;
-  }
-
-  .text-5xl {
-    font-size: 2.6rem !important;
-  }
-
-  .text-6xl {
-    font-size: 2.9rem !important;
-  }
-
-  .text-7xl {
-    font-size: 3.2rem !important;
-  }
-
-  .text-8xl {
-    font-size: 3.5rem !important;
-  }
-}
-
-/* Extra global font-size boost */
-html {
-  font-size: 20px;
-}
-
-body {
-  font-size: 20px !important;
-  line-height: 1.85;
-}
-
-p,
-li,
-label,
-input,
-textarea,
-select,
-button {
-  font-size: 1.1rem;
-  line-height: 1.8;
-}
-
-/* Enlarge Tailwind text classes */
-@layer utilities {
-  .text-xs {
-    font-size: 1rem !important;
-    line-height: 1.6 !important;
-  }
-
-  .text-sm {
-    font-size: 1.1rem !important;
-    line-height: 1.7 !important;
-  }
-
-  .text-base {
-    font-size: 1.2rem !important;
-    line-height: 1.8 !important;
-  }
-
-  .text-lg {
-    font-size: 1.4rem !important;
-    line-height: 1.8 !important;
-  }
-
-  .text-xl {
-    font-size: 1.6rem !important;
-    line-height: 1.7 !important;
-  }
-
-  .text-2xl {
-    font-size: 1.9rem !important;
-    line-height: 1.4 !important;
-  }
-
-  .text-3xl {
-    font-size: 2.3rem !important;
-    line-height: 1.3 !important;
-  }
-
-  .text-4xl {
-    font-size: 2.8rem !important;
-    line-height: 1.2 !important;
-  }
-
-  .text-5xl {
-    font-size: 3.3rem !important;
-    line-height: 1.15 !important;
-  }
-
-  .text-6xl {
-    font-size: 3.9rem !important;
-    line-height: 1.1 !important;
-  }
-
-  .text-7xl {
-    font-size: 4.4rem !important;
-    line-height: 1.1 !important;
-  }
-
-  .text-8xl {
-    font-size: 4.9rem !important;
-    line-height: 1.05 !important;
-  }
-}
-
-/* Keep text readable on mobile */
-@media (max-width: 640px) {
-  html {
-    font-size: 17px;
-  }
-
-  body {
-    font-size: 17px !important;
-  }
-
-  p,
-  li,
-  label,
-  input,
-  textarea,
-  select,
-  button {
-    font-size: 1rem;
-  }
-
-  .text-5xl {
-    font-size: 2.7rem !important;
-  }
-
-  .text-6xl {
-    font-size: 3rem !important;
-  }
-
-  .text-7xl {
-    font-size: 3.3rem !important;
-  }
-
-  .text-8xl {
-    font-size: 3.5rem !important;
-  }
-}
-
-/* Balanced, readable typography */
-html {
-  font-size: 16px;
-}
-
-body {
-  font-size: 16px !important;
-  line-height: 1.7;
-}
-
-p,
-li {
-  line-height: 1.75;
-}
-
-/* Comfortable small text */
-.text-xs {
-  font-size: 0.8rem !important;
-  line-height: 1.5 !important;
-}
-
-.text-sm {
-  font-size: 0.9rem !important;
-  line-height: 1.6 !important;
-}
-
-.text-base {
-  font-size: 1rem !important;
-  line-height: 1.7 !important;
-}
-
-/* Balanced section headings */
-.text-lg {
-  font-size: 1.125rem !important;
-}
-
-.text-xl {
-  font-size: 1.25rem !important;
-}
-
-.text-2xl {
-  font-size: 1.5rem !important;
-}
-
-.text-3xl {
-  font-size: 1.875rem !important;
-}
-
-/* Readable form fields */
-input,
-textarea,
-select {
   font-size: 1rem;
   line-height: 1.6;
 }
 
-/* Mobile */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (max-width: 640px) {
   html {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   body {
-    font-size: 16px !important;
+    line-height: 1.65;
   }
 }
+
+/* Obsidian Project Spotlight */
+
+.project-spotlight {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  isolation: isolate;
+}
+
+.project-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    450px circle at var(--mouse-x) var(--mouse-y),
+    rgba(69,245,182,0.12),
+    transparent 70%
+  );
+  transition: opacity .4s ease;
+}
+
+.project-spotlight:hover::before {
+  opacity: 1;
+}
+
+.project-spotlight:hover {
+  box-shadow: 0 20px 60px rgba(69,245,182,0.08);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .project-spotlight::before {
+    display: none;
+  }
+}
+
+
+/* Obsidian Ambient Network */
+
+.obsidian-background {
+  --pointer-x: 50%;
+  --pointer-y: 30%;
+}
+
+.obsidian-pointer-glow {
+  background: radial-gradient(
+    550px circle at var(--pointer-x) var(--pointer-y),
+    rgba(69,245,182,.055),
+    transparent 75%
+  );
+}
+
+.obsidian-ambient {
+  position: absolute;
+  width: min(650px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.obsidian-ambient-one {
+  top: -20%;
+  left: -15%;
+  background: rgba(69,245,182,.08);
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+.obsidian-ambient-two {
+  bottom: -25%;
+  right: -15%;
+  background: rgba(56,189,248,.07);
+  animation: ambient-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0,0,0) scale(1);
+  }
+  to {
+    transform: translate3d(100px,60px,0) scale(1.15);
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .obsidian-pointer-glow {
+    display: none;
+  }
+
+  .obsidian-ambient {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+
+/* Obsidian Career Circuit */
+
+.career-track {
+  left: 19px;
+}
+
+.career-row {
+  padding-left: 54px;
+}
+
+.career-node {
+  left: 0;
+  top: 36px;
+}
+
+.career-card {
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.career-card:hover {
+  border-color: var(--career-accent);
+  box-shadow: 0 12px 45px rgba(0,0,0,.28);
+}
+
+.career-card::before {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: -15px;
+  width: 15px;
+  height: 1px;
+  background: var(--career-accent);
+  opacity: .65;
+}
+
+.career-energy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(
+    transparent,
+    #45F5B6,
+    #F1F5F9,
+    transparent
+  );
+  opacity: 0;
+}
+
+.career-running .career-energy {
+  opacity: 1;
+  animation: career-energy-flow 5s linear infinite;
+}
+
+@keyframes career-energy-flow {
+  from {
+    top: -90px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .career-track {
+    left: calc(50% - 1px);
+  }
+
+  .career-row {
+    padding-left: 0;
+  }
+
+  .career-node {
+    left: calc(50% - 20px);
+    top: calc(50% - 20px);
+  }
+
+  .career-card::before {
+    top: 50%;
+    width: 20px;
+  }
+
+  .career-row:nth-of-type(even) .career-card::before {
+    left: auto;
+    right: -20px;
+  }
+
+  .career-row:nth-of-type(odd) .career-card::before {
+    left: -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .career-energy {
+    display: none;
+  }
+
+  .career-card {
+    transition: none;
+  }
+}
+
+
+/* Obsidian Cinematic Project Deck */
+
+.cinematic-project-deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  isolation: isolate;
+}
+
+.cinematic-project-stack {
+  position: relative;
+  min-width: 0;
+  perspective: 1600px;
+}
+
+.cinematic-project-card {
+  transform-style: preserve-3d;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.cinematic-project-card:hover {
+  border-color: rgba(69,245,182,.55);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.45),
+    0 0 35px rgba(69,245,182,.06);
+}
+
+@media (min-width: 1024px)
+  and (min-height: 900px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .cinematic-project-deck {
+    gap: 65px;
+    padding-bottom: 50px;
+  }
+
+  .cinematic-project-stack {
+    position: sticky;
+    top: calc(120px + var(--stack-offset));
+  }
+
+  .cinematic-project-stack:not(:last-child) {
+    margin-bottom: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cinematic-project-stack {
+    position: relative;
+  }
+
+  .cinematic-project-card {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+
+/* Obsidian System Boot */
+
+.system-boot-screen {
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(69,245,182,.08),
+      transparent 55%
+    ),
+    #090E14;
+}
+
+.system-boot-logo {
+  box-shadow:
+    0 0 25px rgba(69,245,182,.15),
+    0 0 65px rgba(69,245,182,.08),
+    inset 0 0 20px rgba(69,245,182,.05);
+}
+
+.system-boot-scanline {
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  height: 100px;
+  top: -100px;
+  background: linear-gradient(
+    transparent,
+    rgba(69,245,182,.035),
+    rgba(69,245,182,.08),
+    transparent
+  );
+  animation: system-boot-scan 3s linear infinite;
+}
+
+@keyframes system-boot-scan {
+  from {
+    top: -100px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-boot-scanline {
+    display: none;
+  }
+}
+
+
+/* Scroll Container Fix */
+
+html,
+body,
+#root,
+main {
+  position: relative;
+}
+
+
+/* Obsidian Magnetic Interactions */
+
+.btn-primary,
+.btn-outline,
+[data-magnetic] {
+  --magnetic-x: 0px;
+  --magnetic-y: 0px;
+  --glow-x: 50%;
+  --glow-y: 50%;
+
+  position: relative;
+  isolation: isolate;
+
+  translate:
+    var(--magnetic-x)
+    var(--magnetic-y);
+
+  transition:
+    translate .25s cubic-bezier(.22,1,.36,1),
+    background-color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.btn-primary::after,
+.btn-outline::after,
+[data-magnetic]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--glow-x) var(--glow-y),
+    rgba(255,255,255,.20),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+[data-magnetic-active="true"]::after {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 0 20px rgba(69,245,182,.25),
+    0 0 45px rgba(69,245,182,.12);
+}
+
+.btn-outline:hover {
+  border-color: #45F5B6;
+
+  box-shadow:
+    0 0 20px rgba(69,245,182,.12),
+    inset 0 0 15px rgba(69,245,182,.05);
+}
+
+[data-magnetic]:hover {
+  color: #45F5B6;
+}
+
+.btn-primary svg,
+.btn-outline svg,
+[data-magnetic] svg {
+  transition: translate .25s ease;
+}
+
+.btn-primary:hover svg,
+.btn-outline:hover svg {
+  translate: 3px -2px;
+}
+
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+[data-magnetic]:focus-visible {
+  outline: 2px solid #45F5B6;
+  outline-offset: 5px;
+}
+
+@media (hover: none), (pointer: coarse) {
+
+  .btn-primary,
+  .btn-outline,
+  [data-magnetic] {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn-primary,
+  .btn-outline,
+  [data-magnetic] {
+    translate: none;
+    transition: none;
+  }
+
+  .btn-primary::after,
+  .btn-outline::after,
+  [data-magnetic]::after {
+    display: none;
+  }
+
+  .btn-primary svg,
+  .btn-outline svg,
+  [data-magnetic] svg {
+    translate: none !important;
+    transition: none;
+  }
+}
+
+
+/* Obsidian Infrastructure Footer */
+
+.infrastructure-footer {
+  isolation: isolate;
+}
+
+.footer-ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 50%;
+  width: min(800px, 100%);
+  height: 350px;
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(69,245,182,.065),
+    transparent 70%
+  );
+}
+
+.footer-nav-link {
+  position: relative;
+}
+
+.footer-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+
+  background: #45F5B6;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform .3s ease;
+}
+
+.footer-nav-link:hover::after,
+.footer-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-nav-link::after {
+    transition: none;
+  }
+
+}
+
+
+/* Obsidian Engineer Identity */
+
+.identity-card {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(69,245,182,.07),
+      transparent 60%
+    ),
+    #141E28;
+}
+
+.identity-monogram {
+  box-shadow:
+    0 0 30px rgba(69,245,182,.10),
+    inset 0 0 20px rgba(69,245,182,.05);
+}
+
+.identity-scanline {
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70px;
+  z-index: 0;
+
+  background: linear-gradient(
+    transparent,
+    rgba(69,245,182,.045),
+    rgba(69,245,182,.09),
+    transparent
+  );
+
+  animation: identity-scan 7s linear infinite;
+}
+
+@keyframes identity-scan {
+  from {
+    top: -70px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+.identity-stat,
+.identity-focus {
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.identity-stat:hover,
+.identity-focus:hover {
+  border-color: var(--identity-accent);
+  box-shadow:
+    0 10px 35px rgba(0,0,0,.25);
+}
+
+.identity-stat::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+
+  background: var(--identity-accent);
+  opacity: .55;
+
+  transform: scaleX(.18);
+  transform-origin: left;
+
+  transition: transform .4s ease;
+}
+
+.identity-stat:hover::after {
+  transform: scaleX(1);
+}
+
+.identity-flow-running {
+  animation: identity-node-flow 3.2s ease-in-out infinite;
+  animation-delay: var(--flow-delay);
+}
+
+.identity-flow-running .identity-flow-light {
+  animation: identity-light-flow 3.2s ease-in-out infinite;
+  animation-delay: var(--flow-delay);
+}
+
+@keyframes identity-node-flow {
+  0%, 100% {
+    border-color: #253541;
+  }
+  25% {
+    border-color: #45F5B6;
+    box-shadow: inset 0 0 20px rgba(69,245,182,.06);
+  }
+  50% {
+    border-color: #253541;
+  }
+}
+
+@keyframes identity-light-flow {
+  0%, 100% {
+    opacity: .3;
+  }
+  25% {
+    opacity: 1;
+    box-shadow: 0 0 12px #45F5B6;
+  }
+  50% {
+    opacity: .3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-scanline {
+    display: none;
+  }
+
+  .identity-flow-running,
+  .identity-flow-running .identity-flow-light {
+    animation: none;
+  }
+
+  .identity-stat,
+  .identity-focus,
+  .identity-stat::after {
+    transition: none;
+  }
+}
+
+
+/* Obsidian Credential Gallery */
+
+.credential-card {
+  isolation: isolate;
+
+  --cert-x: 50%;
+  --cert-y: 50%;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.credential-card:hover {
+  border-color: var(--cert-accent);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.credential-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--cert-x) var(--cert-y),
+    rgba(255,255,255,.065),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.credential-card:hover .credential-spotlight {
+  opacity: 1;
+}
+
+.credential-icon {
+  border: 1px solid var(--cert-accent);
+  transition: box-shadow .3s ease;
+}
+
+.credential-card:hover .credential-icon {
+  box-shadow: 0 0 22px rgba(69,245,182,.12);
+}
+
+.credential-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+
+  width: min(1000px, 94vw);
+  max-width: 94vw;
+  max-height: 94vh;
+
+  overflow: auto;
+  border: 1px solid #253541;
+  border-radius: 18px;
+
+  color: #F1F5F9;
+  background: #141E28;
+
+  box-shadow: 0 25px 100px rgba(0,0,0,.65);
+}
+
+.credential-dialog::backdrop {
+  background: rgba(9,14,20,.88);
+  backdrop-filter: blur(8px);
+}
+
+.credential-pdf {
+  height: 60vh;
+  min-height: 220px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .credential-dialog {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .credential-pdf {
+    height: 48vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credential-card,
+  .credential-icon,
+  .credential-spotlight {
+    transition: none;
+  }
+
+  .credential-spotlight {
+    display: none;
+  }
+}
+
+
+/* Obsidian Resume Viewer */
+
+.resume-panel {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(69,245,182,.06),
+      transparent 60%
+    ),
+    #141E28;
+}
+
+.resume-visual {
+  isolation: isolate;
+}
+
+.resume-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(69,245,182,.09),
+    transparent 70%
+  );
+}
+
+.resume-svg-scan {
+  animation: resume-document-scan 6s ease-in-out infinite;
+}
+
+@keyframes resume-document-scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .2;
+  }
+
+  50% {
+    transform: translateY(238px);
+    opacity: .9;
+  }
+}
+
+.resume-pdf {
+  height: min(800px, 80vh);
+  min-height: 350px;
+}
+
+@media (max-width: 640px) {
+  .resume-pdf {
+    height: 60vh;
+    min-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-svg-scan {
+    animation: none;
+    display: none;
+  }
+}
+
+
+/* Obsidian Communication Hub */
+
+.communication-status {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(69,245,182,.075),
+      transparent 70%
+    ),
+    #141E28;
+}
+
+.communication-card {
+  isolation: isolate;
+
+  --contact-x: 50%;
+  --contact-y: 50%;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.communication-card:hover {
+  border-color: var(--contact-accent);
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.communication-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--contact-x) var(--contact-y),
+    rgba(255,255,255,.075),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.communication-card:hover .communication-spotlight {
+  opacity: 1;
+}
+
+.communication-input {
+  display: block;
+  width: 100%;
+
+  padding: 13px 15px;
+
+  color: #F1F5F9;
+  background: #090E14;
+
+  border: 1px solid #253541;
+  border-radius: 10px;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.communication-input::placeholder {
+  color: #7B8D9E;
+}
+
+.communication-input:focus {
+  outline: none;
+  border-color: #45F5B6;
+
+  box-shadow:
+    0 0 0 3px rgba(69,245,182,.09);
+}
+
+.communication-input[aria-invalid="true"] {
+  border-color: #F87171;
+}
+
+.communication-input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .communication-card,
+  .communication-spotlight,
+  .communication-input {
+    transition: none;
+  }
+
+  .communication-spotlight {
+    display: none;
+  }
+}
+
+
+
+/* Obsidian Performance Layer */
+
+html.page-inactive *,
+html.page-inactive *::before,
+html.page-inactive *::after {
+  animation-play-state: paused !important;
+}
+
+@media (pointer: coarse) {
+  .credential-spotlight,
+  .communication-spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .text-gradient {
+    animation: none !important;
+  }
+}
+
+
+/* Obsidian Accessibility Layer */
+
+.skip-to-content {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+
+  padding: 12px 20px;
+
+  background: #45F5B6;
+  color: #090E14;
+
+  font-weight: 700;
+  border-radius: 8px;
+
+  transform: translateY(-200%);
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #45F5B6;
+  outline-offset: 4px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+

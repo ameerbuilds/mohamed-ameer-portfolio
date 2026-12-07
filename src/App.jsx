@@ -1,3 +1,6 @@
+import PerformanceManager from './components/PerformanceManager.jsx';
+import MagneticInteractions from './components/MagneticInteractions.jsx';
+import SystemBoot from './components/SystemBoot.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -14,10 +17,17 @@ import Background from './components/Background.jsx';
 export default function App() {
   return (
     <div className="relative">
+      <SystemBoot />
+      <MagneticInteractions />
+      <PerformanceManager />
       <ScrollProgress />
       <Background />
       <Navbar />
-      <main>
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
+
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />

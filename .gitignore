@@ -15,3 +15,12 @@ dist
 /npx
 /npx.cmd
 /npx.ps1
+node_modules/
+dist/
+.vercel/
+*.log
+*.pem
+*.key
+*.pfx
+Thumbs.db
+coverage/

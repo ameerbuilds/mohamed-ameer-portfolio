@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const COMMANDS = {
@@ -73,8 +73,9 @@ Note: Experience varies by tool; see my projects for context.`,
 01. Developer Portfolio
     React, Tailwind CSS, Framer Motion
 
-02. E-Commerce Website
-    MongoDB, Express, React, Node.js
+02. DWA - Docker Web Academy
+    Interactive Docker and DevOps Labs
+    https://dwa-docker-labs.vercel.app/
 
 03. Online Food Ordering System
     C programming, data structures, file handling
@@ -210,7 +211,7 @@ export default function Terminal() {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7, ease: "easeOut" }}
-      className="group overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl transition-all duration-500 hover:border-acid/50 hover:shadow-[0_0_45px_rgba(59,130,246,0.12)]"
+      className="group overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl transition-all duration-500 hover:border-acid/50 hover:shadow-[0_0_45px_rgba(69,245,182,0.12)]"
     >
       {/* Terminal title bar */}
       <div className="flex items-center gap-2 border-b border-line bg-ink/70 px-4 py-3">
@@ -306,3 +307,4 @@ export default function Terminal() {
     </motion.div>
   );
 }
+

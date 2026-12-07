@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
@@ -72,7 +72,7 @@ export default function Navbar() {
         }
         ${
           scrolled
-            ? 'bg-panel/95 backdrop-blur-xl border-line shadow-[0_8px_40px_rgba(59,130,246,0.20)]'
+            ? 'bg-panel/95 backdrop-blur-xl border-line shadow-[0_8px_40px_rgba(69,245,182,0.20)]'
             : 'bg-panel/80 backdrop-blur-lg border-line'
         }`}
       >
@@ -97,7 +97,7 @@ export default function Navbar() {
                 className={`relative whitespace-nowrap px-3 py-3 rounded-full text-sm font-medium transition-all duration-300
                 ${
                   active === link.href
-                    ? 'bg-acid text-white shadow-lg'
+                    ? 'bg-acid text-ink shadow-lg'
                     : 'text-muted hover:text-bone hover:bg-white/5'
                 }`}
               >
@@ -110,7 +110,7 @@ export default function Navbar() {
           <a
             href="#contact"
             className="hidden lg:block shrink-0 whitespace-nowrap
-            bg-acid hover:bg-coral text-white
+            bg-acid hover:bg-coral text-ink
             px-5 py-3 rounded-full text-sm font-semibold
             transition-all duration-300 hover:scale-105"
           >
@@ -159,7 +159,7 @@ export default function Navbar() {
             href="#contact"
             onClick={() => setMobileOpen(false)}
             className="block mt-3 py-3 px-4 rounded-xl text-center
-            bg-acid text-white font-semibold"
+            bg-acid text-ink font-semibold"
           >
             Hire Me
           </a>
@@ -168,3 +168,4 @@ export default function Navbar() {
     </>
   );
 }
+
