@@ -1,4 +1,4 @@
-﻿import PerformanceManager from './components/PerformanceManager.jsx';
+import PerformanceManager from './components/PerformanceManager.jsx';
 import MagneticInteractions from './components/MagneticInteractions.jsx';
 import SystemBoot from './components/SystemBoot.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -41,7 +41,3 @@ export default function App() {
     </div>
   );
 }
-
-
-
-
