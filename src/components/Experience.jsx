@@ -146,7 +146,19 @@ function CareerCard({ item, index }) {
           </div>
         )}
 
-      </motion.article>
+              {item.certificate && (
+          <a
+            href={item.certificate}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline mt-6 inline-flex items-center gap-2 text-xs"
+          >
+            <Award size={16} />
+            View Experience Certificate
+            <ArrowUpRight size={14} />
+          </a>
+        )}
+</motion.article>
 
     </div>
   );
@@ -288,7 +300,19 @@ export default function Experience() {
                 {item.organization}
               </p>
 
-            </motion.article>
+                    {item.certificate && (
+          <a
+            href={item.certificate}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline mt-6 inline-flex items-center gap-2 text-xs"
+          >
+            <Award size={16} />
+            View Experience Certificate
+            <ArrowUpRight size={14} />
+          </a>
+        )}
+</motion.article>
           ))}
 
         </div>
@@ -298,3 +322,4 @@ export default function Experience() {
     </section>
   );
 }
+

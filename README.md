@@ -1,79 +1,98 @@
-# Mohamed Ameer — Portfolio
+﻿# Mohamed Ameer | Obsidian Infrastructure
 
-A production-ready developer portfolio built with **React**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
+A cinematic, interactive engineering portfolio focused on DevOps,
+Linux Administration, AWS Cloud and Infrastructure Automation.
 
-## Stack
+## Live Portfolio
 
-- React 18 + Vite — fast dev server and build
-- Tailwind CSS — utility-first styling, custom theme in `tailwind.config.js`
-- Framer Motion — scroll reveals, animated counters/bars, spring-based scroll progress
-- Plain JS data modules (`src/data/*.js`) — edit these to update content without touching components
+https://mohamed-ameer-portfolio.vercel.app/
 
-## Color theme
+## Features
 
-Near-black ink background with acid-lime and coral accents (`tailwind.config.js` → `theme.extend.colors`):
+- Cinematic system boot animation
+- Interactive infrastructure network
+- Interactive command-line terminal
+- Engineer Identity Dashboard
+- Technical Universe with 42 skills across 6 domains
+- Animated engineering project showcase
+- Professional career timeline
+- Certificate gallery with PDF previews
+- On-demand resume viewer
+- EmailJS contact form
+- Magnetic buttons and interactive animations
+- Responsive layouts and reduced-motion support
+- SEO metadata and Vercel security headers
 
-- `ink` `#0A0F0B` — background
-- `panel` `#10160F` — cards
-- `acid` `#B9FF3D` — primary accent
-- `coral` `#FF6B4A` — secondary accent
+## Technology Stack
 
-## Getting started
+- React 18
+- Vite
+- JavaScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+- React Icons
+- EmailJS
+- Vercel
 
-```bash
-npm install
-npm run dev
-```
+## Design System
 
-Open the printed local URL (usually `http://localhost:5173`).
+| Color | Hex |
+|---|---|
+| Obsidian Black | #090E14 |
+| Electric Mint | #45F5B6 |
+| Ice Cyan | #38BDF8 |
+| Infrastructure Panel | #141E28 |
+| Border | #253541 |
+| Primary Text | #F1F5F9 |
 
-## Project structure
+## Featured Projects
 
-```
-src/
-  data/            content — edit these files to update text
-    profile.js
-    skills.js
-    projects.js
-    experience.js
-    certifications.js
-  components/       UI — one component per section
-    Navbar.jsx
-    Hero.jsx
-    Terminal.jsx     signature interactive terminal
-    About.jsx
-    Skills.jsx
-    Projects.jsx
-    Experience.jsx
-    Certifications.jsx
-    Resume.jsx
-    Contact.jsx
-    Footer.jsx
-    ScrollProgress.jsx
-    Background.jsx
-    SectionHeading.jsx
-  hooks/
-    useTypewriter.js
-  App.jsx
-  main.jsx
-  index.css
-```
+1. DWA - Docker Web Academy
+2. Linux Server Health Monitoring and Auto-Recovery System
+3. RHEL 8 to RHEL 9 Migration
+4. Developer Portfolio
+5. Online Food Ordering System
 
-## Before you deploy
+Docker Web Academy:
+https://dwa-docker-labs.vercel.app/
 
-1. Update `src/data/profile.js`, `skills.js`, `projects.js`, `experience.js`, and `certifications.js` with your real details.
-2. Add your resume PDF to `public/resume.pdf` and update the download links in `Hero.jsx` and `Resume.jsx` to `href="/resume.pdf" download`.
-3. Wire `Contact.jsx`'s `handleSubmit` to EmailJS, Formspree, or your own backend — it currently only validates and shows a demo success message.
-4. Replace the placeholder GitHub/LinkedIn URLs in `src/data/profile.js` and project links in `src/data/projects.js`.
+## Local Development
 
-## Build & deploy
+Install dependencies:
 
-```bash
-npm run build
-```
+    npm ci
 
-Outputs a static `dist/` folder — deploy it to any static host:
+Start the development server:
 
-- **Vercel**: `vercel deploy` or connect the repo in the Vercel dashboard (framework preset: Vite)
-- **Netlify**: connect the repo, build command `npm run build`, publish directory `dist`
-- **GitHub Pages**: build, then push the contents of `dist/` to a `gh-pages` branch (or use the `gh-pages` npm package)
+    npm run dev
+
+Create a production build:
+
+    npm run build
+
+Preview the production build:
+
+    npm run preview
+
+## Contact Configuration
+
+Copy .env.example to .env.local and configure your
+EmailJS service ID, template ID and public key.
+
+Never commit private credentials or environment files.
+
+## Deployment
+
+Framework: Vite
+Build command: npm run build
+Output directory: dist
+Hosting: Vercel
+
+## Developer
+
+Mohamed Ameer
+
+GitHub: https://github.com/ameerbuilds
+
+LinkedIn: https://www.linkedin.com/in/mohamed-ameer2025

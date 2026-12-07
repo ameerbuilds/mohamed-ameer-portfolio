@@ -1,6 +1,7 @@
 ﻿export const careerTimeline = [
   {
     id: "gtec",
+    certificate: "/certificates/gtec-experience.pdf",
     type: "experience",
     period: "Dec 2025 - Jun 2026",
     title: "Computer Education Tutor",
@@ -66,5 +67,6 @@ export const technicalTraining = [
     category: "Full Stack Development",
   },
 ];
+
 
 
