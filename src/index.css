@@ -1103,3 +1103,51 @@ html.page-inactive *::after {
   }
 }
 
+
+/* Obsidian Accessibility Layer */
+
+.skip-to-content {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+
+  padding: 12px 20px;
+
+  background: #45F5B6;
+  color: #090E14;
+
+  font-weight: 700;
+  border-radius: 8px;
+
+  transform: translateY(-200%);
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #45F5B6;
+  outline-offset: 4px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+

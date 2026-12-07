@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect x="3" y="3" width="94" height="94"
+    rx="22" fill="#090E14"
+    stroke="#45F5B6" stroke-width="2"/>
+
+  <circle cx="50" cy="50" r="37"
+    fill="none" stroke="#253541"
+    stroke-dasharray="3 5"/>
+
+  <path
+    d="M18 30 V18 H30 M70 18 H82 V30 M18 70 V82 H30 M70 82 H82 V70"
+    fill="none" stroke="#38BDF8"
+    stroke-width="2"/>
+
+  <text x="50" y="59"
+    font-size="29"
+    font-weight="bold"
+    font-family="monospace"
+    fill="#45F5B6"
+    text-anchor="middle">MA</text>
+
+  <circle cx="50" cy="78" r="2.5" fill="#45F5B6"/>
+</svg>
