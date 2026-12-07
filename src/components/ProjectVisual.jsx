@@ -1,11 +1,12 @@
+import useAnimationVisibility from "../hooks/useAnimationVisibility.js";
 ﻿import { motion, useReducedMotion } from "framer-motion";
 
 export default function ProjectVisual({ name }) {
-  const reduced = useReducedMotion();
+  const { ref: animationRef, running, reduced } = useAnimationVisibility();
 
   const flow = {
     duration: 2,
-    repeat: reduced ? 0 : Infinity,
+    repeat: running ? Infinity : 0,
     ease: "linear",
   };
 
@@ -18,7 +19,7 @@ export default function ProjectVisual({ name }) {
 
       <div className="absolute inset-0 grid-overlay opacity-50" />
 
-      <svg
+      <svg ref={animationRef}
         viewBox="0 0 320 180"
         className="relative w-full max-w-md"
         aria-hidden="true"
@@ -50,7 +51,7 @@ export default function ProjectVisual({ name }) {
               }}
               transition={{
                 duration: 4,
-                repeat: reduced ? 0 : Infinity,
+                repeat: running ? Infinity : 0,
               }}
             />
 
@@ -81,7 +82,7 @@ export default function ProjectVisual({ name }) {
               stroke="#45F5B6"
               strokeWidth="2"
               strokeDasharray="6 8"
-              animate={reduced ? {} : { strokeDashoffset: [28, 0] }}
+              initial={{ strokeDashoffset: 0 }} animate={!running ? {} : { strokeDashoffset: [28, 0] }}
               transition={flow}
             />
 
@@ -119,10 +120,10 @@ export default function ProjectVisual({ name }) {
             <motion.rect
               x="251" y="99" width="4" height="12"
               fill="#45F5B6"
-              animate={reduced ? {} : { opacity: [1, 0, 1] }}
+              initial={{ opacity: 1 }} animate={!running ? {} : { opacity: [1, 0, 1] }}
               transition={{
                 duration: 1,
-                repeat: reduced ? 0 : Infinity,
+                repeat: running ? Infinity : 0,
               }}
             />
           </>
@@ -147,7 +148,7 @@ export default function ProjectVisual({ name }) {
               stroke="#45F5B6"
               strokeWidth="2"
               strokeDasharray="4 4"
-              animate={reduced ? {} : { strokeDashoffset: [16, 0] }}
+              initial={{ strokeDashoffset: 0 }} animate={!running ? {} : { strokeDashoffset: [16, 0] }}
               transition={flow}
             />
 

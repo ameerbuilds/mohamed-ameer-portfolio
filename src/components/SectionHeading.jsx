@@ -1,20 +1,48 @@
-import { motion } from 'framer-motion';
+﻿import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
-export default function SectionHeading({ eyebrow, title, subtitle }) {
+export default function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+}) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.5 }}
-      className="mb-14"
+      initial={reduced ? false : {
+        opacity: 0,
+        y: 20,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{ once: true, amount: .2 }}
+      transition={{ duration: reduced ? 0 : .5 }}
+      className="mb-10 md:mb-14"
     >
-      <div className="font-mono text-xs text-coral tracking-[2px] uppercase flex items-center gap-2.5 mb-4">
-        <span className="w-6 h-px bg-coral" />
+
+      <div className="mb-4 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[2px] text-coral">
+
+        <span className="h-px w-6 bg-coral" />
+
         {eyebrow}
+
       </div>
-      <h2 className="font-display font-semibold text-[clamp(28px,4vw,42px)] tracking-tight mb-3">{title}</h2>
-      {subtitle && <p className="text-muted max-w-lg text-[15px]">{subtitle}</p>}
+
+      <h2 className="mb-3 font-display text-[clamp(28px,4vw,42px)] font-semibold tracking-tight text-bone">
+        {title}
+      </h2>
+
+      {subtitle && (
+        <p className="max-w-2xl text-[15px] leading-7 text-muted">
+          {subtitle}
+        </p>
+      )}
+
     </motion.div>
   );
 }

@@ -1068,3 +1068,38 @@ main {
   }
 }
 
+
+
+/* Obsidian Performance Layer */
+
+html.page-inactive *,
+html.page-inactive *::before,
+html.page-inactive *::after {
+  animation-play-state: paused !important;
+}
+
+@media (pointer: coarse) {
+  .credential-spotlight,
+  .communication-spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .text-gradient {
+    animation: none !important;
+  }
+}
+

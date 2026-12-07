@@ -1,7 +1,8 @@
+import useAnimationVisibility from "../hooks/useAnimationVisibility.js";
 ﻿import { motion, useReducedMotion } from "framer-motion";
 
 export default function DockerArchitecture() {
-  const reduced = useReducedMotion();
+  const { ref: animationRef, running, reduced } = useAnimationVisibility();
 
   const nodes = [
     { x: 240, y: 38, width: 120, label: "LEARNER" },
@@ -27,7 +28,7 @@ export default function DockerArchitecture() {
         <span className="text-muted">DEMO MODE</span>
       </div>
 
-      <svg
+      <svg ref={animationRef}
         viewBox="0 0 480 280"
         className="relative mx-auto w-full max-w-xl"
         role="img"
@@ -41,10 +42,10 @@ export default function DockerArchitecture() {
             stroke="#45F5B6"
             strokeWidth="1.5"
             strokeDasharray="6 6"
-            animate={reduced ? {} : { strokeDashoffset: [24, 0] }}
+            initial={{ strokeDashoffset: 0 }} animate={!running ? {} : { strokeDashoffset: [24, 0] }}
             transition={{
               duration: 1.5,
-              repeat: reduced ? 0 : Infinity,
+              repeat: running ? Infinity : 0,
               ease: "linear",
               delay: index * 0.15,
             }}
@@ -86,10 +87,10 @@ export default function DockerArchitecture() {
               cy={node.y + 34}
               r="3"
               fill="#45F5B6"
-              animate={reduced ? {} : { opacity: [1, 0.25, 1] }}
+              initial={{ opacity: 1 }} animate={!running ? {} : { opacity: [1, 0.25, 1] }}
               transition={{
                 duration: 2,
-                repeat: reduced ? 0 : Infinity,
+                repeat: running ? Infinity : 0,
                 delay: index * 0.2,
               }}
             />

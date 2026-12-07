@@ -1,3 +1,4 @@
+import useAnimationVisibility from "../hooks/useAnimationVisibility.js";
 ﻿import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -11,7 +12,7 @@ const nodes = [
 ];
 
 export default function InfrastructureNetwork() {
-  const reduced = useReducedMotion();
+  const { ref: animationRef, running, reduced } = useAnimationVisibility();
   const [active, setActive] = useState(null);
 
   return (
@@ -28,7 +29,7 @@ export default function InfrastructureNetwork() {
         </span>
       </div>
 
-      <svg
+      <svg ref={animationRef}
         viewBox="0 0 500 350"
         className="relative mx-auto w-full max-w-lg"
         role="group"
@@ -71,10 +72,10 @@ export default function InfrastructureNetwork() {
               strokeWidth="1.5"
               strokeDasharray="6 12"
               fill="none"
-              animate={reduced ? {} : { strokeDashoffset: [36, 0] }}
+              initial={{ strokeDashoffset: 0 }} animate={!running ? {} : { strokeDashoffset: [36, 0] }}
               transition={{
                 duration: 1.8,
-                repeat: reduced ? 0 : Infinity,
+                repeat: running ? Infinity : 0,
                 ease: "linear",
                 delay: index * .15,
               }}
@@ -85,16 +86,16 @@ export default function InfrastructureNetwork() {
         <motion.circle
           cx="250"
           cy="175"
-          r="53"
+          r={53} initial={{ r: 53, opacity: 0.7 }}
           fill="none"
           stroke="#45F5B6"
-          animate={reduced ? {} : {
+          animate={!running ? {} : {
             r: [53, 65, 53],
             opacity: [.7, .15, .7]
           }}
           transition={{
             duration: 3,
-            repeat: reduced ? 0 : Infinity
+            repeat: running ? Infinity : 0
           }}
         />
 

@@ -1,4 +1,5 @@
-﻿import MagneticInteractions from './components/MagneticInteractions.jsx';
+﻿import PerformanceManager from './components/PerformanceManager.jsx';
+import MagneticInteractions from './components/MagneticInteractions.jsx';
 import SystemBoot from './components/SystemBoot.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -18,6 +19,7 @@ export default function App() {
     <div className="relative">
       <SystemBoot />
       <MagneticInteractions />
+      <PerformanceManager />
       <ScrollProgress />
       <Background />
       <Navbar />
@@ -35,5 +37,6 @@ export default function App() {
     </div>
   );
 }
+
 
 
