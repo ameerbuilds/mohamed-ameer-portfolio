@@ -62,8 +62,9 @@ export const technicalTraining = [
   },
   {
     title: "MERN Stack Development",
-    organization: "Course Completion Certificate",
+    organization: "Livewire",
     category: "Full Stack Development",
   },
 ];
+
 

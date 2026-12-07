@@ -801,3 +801,104 @@ main {
   }
 }
 
+
+/* Obsidian Credential Gallery */
+
+.credential-card {
+  isolation: isolate;
+
+  --cert-x: 50%;
+  --cert-y: 50%;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.credential-card:hover {
+  border-color: var(--cert-accent);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.credential-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--cert-x) var(--cert-y),
+    rgba(255,255,255,.065),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.credential-card:hover .credential-spotlight {
+  opacity: 1;
+}
+
+.credential-icon {
+  border: 1px solid var(--cert-accent);
+  transition: box-shadow .3s ease;
+}
+
+.credential-card:hover .credential-icon {
+  box-shadow: 0 0 22px rgba(69,245,182,.12);
+}
+
+.credential-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+
+  width: min(1000px, 94vw);
+  max-width: 94vw;
+  max-height: 94vh;
+
+  overflow: auto;
+  border: 1px solid #253541;
+  border-radius: 18px;
+
+  color: #F1F5F9;
+  background: #141E28;
+
+  box-shadow: 0 25px 100px rgba(0,0,0,.65);
+}
+
+.credential-dialog::backdrop {
+  background: rgba(9,14,20,.88);
+  backdrop-filter: blur(8px);
+}
+
+.credential-pdf {
+  height: 60vh;
+  min-height: 220px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .credential-dialog {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .credential-pdf {
+    height: 48vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credential-card,
+  .credential-icon,
+  .credential-spotlight {
+    transition: none;
+  }
+
+  .credential-spotlight {
+    display: none;
+  }
+}
+
