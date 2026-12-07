@@ -1,3 +1,5 @@
+﻿import { totalSkills } from './skills.js';
+
 
 export const profile = {
   name: 'Mohamed Ameer',
@@ -31,7 +33,7 @@ export const profile = {
     { label: 'Projects', value: 5 },
     { label: 'Internships', value: 1 },
     { label: 'Certifications', value: 5 },
-    { label: 'Skills', value: 40 },
+    { label: 'Skills', value: totalSkills },
   ],
 
   timeline: [
@@ -61,3 +63,4 @@ export const profile = {
     },
   ],
 };
+
