@@ -31,7 +31,7 @@ export const profile = {
 
   stats: [
     { label: 'Projects', value: 5 },
-    { label: 'Internships', value: 1 },
+    { label: 'Work Experience', value: 1 },
     { label: 'Certifications', value: 5 },
     { label: 'Skills', value: totalSkills },
   ],
@@ -63,4 +63,5 @@ export const profile = {
     },
   ],
 };
+
 

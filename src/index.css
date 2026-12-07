@@ -265,3 +265,109 @@ select {
   }
 }
 
+
+/* Obsidian Career Circuit */
+
+.career-track {
+  left: 19px;
+}
+
+.career-row {
+  padding-left: 54px;
+}
+
+.career-node {
+  left: 0;
+  top: 36px;
+}
+
+.career-card {
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.career-card:hover {
+  border-color: var(--career-accent);
+  box-shadow: 0 12px 45px rgba(0,0,0,.28);
+}
+
+.career-card::before {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: -15px;
+  width: 15px;
+  height: 1px;
+  background: var(--career-accent);
+  opacity: .65;
+}
+
+.career-energy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(
+    transparent,
+    #45F5B6,
+    #F1F5F9,
+    transparent
+  );
+  opacity: 0;
+}
+
+.career-running .career-energy {
+  opacity: 1;
+  animation: career-energy-flow 5s linear infinite;
+}
+
+@keyframes career-energy-flow {
+  from {
+    top: -90px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .career-track {
+    left: calc(50% - 1px);
+  }
+
+  .career-row {
+    padding-left: 0;
+  }
+
+  .career-node {
+    left: calc(50% - 20px);
+    top: calc(50% - 20px);
+  }
+
+  .career-card::before {
+    top: 50%;
+    width: 20px;
+  }
+
+  .career-row:nth-of-type(even) .career-card::before {
+    left: auto;
+    right: -20px;
+  }
+
+  .career-row:nth-of-type(odd) .career-card::before {
+    left: -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .career-energy {
+    display: none;
+  }
+
+  .career-card {
+    transition: none;
+  }
+}
+
