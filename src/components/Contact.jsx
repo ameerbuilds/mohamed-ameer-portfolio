@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
@@ -183,7 +183,7 @@ export default function Contact() {
               <div>
                 <p className="text-sm text-muted">Email</p>
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
                   className="font-semibold hover:text-acid transition break-all"
                 >
                   {profile.email}
@@ -444,3 +444,4 @@ function FieldTextarea({ label, error, ...props }) {
     </div>
   );
 }
+

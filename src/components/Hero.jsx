@@ -140,7 +140,7 @@ export default function Hero() {
             {[
               { href: profile.github, label: "GitHub", Icon: FaGithub },
               { href: profile.linkedin, label: "LinkedIn", Icon: FaLinkedin },
-              { href: `mailto:${profile.email}`, label: "Email", Icon: FaEnvelope },
+              { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`, label: "Email", Icon: FaEnvelope },
               { href: `https://wa.me/${profile.whatsapp}`, label: "WhatsApp", Icon: FaWhatsapp },
             ].map(({ href, label, Icon }) => (
               <motion.a
@@ -209,4 +209,5 @@ export default function Hero() {
     </section>
   );
 }
+
 

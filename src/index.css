@@ -608,3 +608,59 @@ main {
   }
 }
 
+
+/* Obsidian Infrastructure Footer */
+
+.infrastructure-footer {
+  isolation: isolate;
+}
+
+.footer-ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 50%;
+  width: min(800px, 100%);
+  height: 350px;
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(69,245,182,.065),
+    transparent 70%
+  );
+}
+
+.footer-nav-link {
+  position: relative;
+}
+
+.footer-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+
+  background: #45F5B6;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform .3s ease;
+}
+
+.footer-nav-link:hover::after,
+.footer-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-nav-link::after {
+    transition: none;
+  }
+
+}
+
