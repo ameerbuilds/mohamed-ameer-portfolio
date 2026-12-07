@@ -1,4 +1,5 @@
-﻿import SystemBoot from './components/SystemBoot.jsx';
+﻿import MagneticInteractions from './components/MagneticInteractions.jsx';
+import SystemBoot from './components/SystemBoot.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -16,6 +17,7 @@ export default function App() {
   return (
     <div className="relative">
       <SystemBoot />
+      <MagneticInteractions />
       <ScrollProgress />
       <Background />
       <Navbar />
@@ -33,4 +35,5 @@ export default function App() {
     </div>
   );
 }
+
 
