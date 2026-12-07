@@ -1,3 +1,4 @@
+﻿import SystemBoot from './components/SystemBoot.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -14,6 +15,7 @@ import Background from './components/Background.jsx';
 export default function App() {
   return (
     <div className="relative">
+      <SystemBoot />
       <ScrollProgress />
       <Background />
       <Navbar />
@@ -31,3 +33,4 @@ export default function App() {
     </div>
   );
 }
+

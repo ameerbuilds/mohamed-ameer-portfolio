@@ -65,7 +65,7 @@ export default function TechnicalUniverse({ active, onSelect, running }) {
             stroke="#45F5B6"
             strokeOpacity=".15"
             strokeDasharray={`${3 + index * 2} 10`}
-            animate={animate ? { strokeDashoffset: [0, 80] } : { strokeDashoffset: 0 }}
+            initial={{ strokeDashoffset: 0 }} animate={animate ? { strokeDashoffset: [0, 80] } : { strokeDashoffset: 0 }}
             transition={{
               duration: 12 + index * 4,
               repeat: animate ? Infinity : 0,
@@ -121,7 +121,7 @@ export default function TechnicalUniverse({ active, onSelect, running }) {
               strokeWidth="2"
               strokeDasharray="5 15"
               strokeOpacity={active === index ? 1 : .4}
-              animate={animate ? { strokeDashoffset: [40, 0] } : { strokeDashoffset: 0 }}
+              initial={{ strokeDashoffset: 0 }} animate={animate ? { strokeDashoffset: [40, 0] } : { strokeDashoffset: 0 }}
               transition={{
                 duration: 1.8,
                 repeat: animate ? Infinity : 0,
@@ -134,7 +134,7 @@ export default function TechnicalUniverse({ active, onSelect, running }) {
         <motion.circle
           cx={cx}
           cy={cy}
-          r="61"
+          r={61} initial={{ r: 61, opacity: 0.5 }}
           fill="none"
           stroke="#45F5B6"
           animate={animate ? {
@@ -252,3 +252,4 @@ export default function TechnicalUniverse({ active, onSelect, running }) {
     </div>
   );
 }
+
