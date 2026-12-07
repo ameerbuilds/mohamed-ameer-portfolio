@@ -206,3 +206,62 @@ select {
   }
 }
 
+
+/* Obsidian Ambient Network */
+
+.obsidian-background {
+  --pointer-x: 50%;
+  --pointer-y: 30%;
+}
+
+.obsidian-pointer-glow {
+  background: radial-gradient(
+    550px circle at var(--pointer-x) var(--pointer-y),
+    rgba(69,245,182,.055),
+    transparent 75%
+  );
+}
+
+.obsidian-ambient {
+  position: absolute;
+  width: min(650px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.obsidian-ambient-one {
+  top: -20%;
+  left: -15%;
+  background: rgba(69,245,182,.08);
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+.obsidian-ambient-two {
+  bottom: -25%;
+  right: -15%;
+  background: rgba(56,189,248,.07);
+  animation: ambient-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0,0,0) scale(1);
+  }
+  to {
+    transform: translate3d(100px,60px,0) scale(1.15);
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .obsidian-pointer-glow {
+    display: none;
+  }
+
+  .obsidian-ambient {
+    animation: none;
+    will-change: auto;
+  }
+}
+
