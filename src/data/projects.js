@@ -1,5 +1,23 @@
-
+﻿
 export const projects = [
+  {
+    icon: "Docker",
+    name: "DWA - Docker Web Academy",
+    featured: true,
+    category: "DEVOPS / CLOUD / EDUCATION",
+    description:
+      "An interactive Docker learning platform designed to help learners develop practical containerization and DevOps skills through guided hands-on labs, command-based exercises, hints, and practical learning workflows.",
+    stack: [
+      "Docker",
+      "Linux",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Vercel",
+    ],
+    live: "https://dwa-docker-labs.vercel.app/",
+  },
+
   {
     icon: "🐧",
     name: "Linux Server Health Monitoring and Auto-Recovery System",
@@ -45,18 +63,7 @@ export const projects = [
     ],
   },
 
-  {
-    icon: "🛒",
-    name: "E-Commerce Website",
-    description:
-      "A full-stack shopping application designed to cover the main steps of an online purchase, from browsing products to managing a cart and placing orders. The project helped me explore how a React frontend connects with a backend and database to support an e-commerce workflow.",
-    stack: [
-      "MongoDB",
-      "Express.js",
-      "React.js",
-      "Node.js",
-    ],
-  },
+  
 
   {
     icon: "🍔",
@@ -71,3 +78,4 @@ export const projects = [
     ],
   },
 ];
+
