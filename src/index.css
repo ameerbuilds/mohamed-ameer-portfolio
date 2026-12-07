@@ -902,3 +902,68 @@ main {
   }
 }
 
+
+/* Obsidian Resume Viewer */
+
+.resume-panel {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(69,245,182,.06),
+      transparent 60%
+    ),
+    #141E28;
+}
+
+.resume-visual {
+  isolation: isolate;
+}
+
+.resume-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(69,245,182,.09),
+    transparent 70%
+  );
+}
+
+.resume-svg-scan {
+  animation: resume-document-scan 6s ease-in-out infinite;
+}
+
+@keyframes resume-document-scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .2;
+  }
+
+  50% {
+    transform: translateY(238px);
+    opacity: .9;
+  }
+}
+
+.resume-pdf {
+  height: min(800px, 80vh);
+  min-height: 350px;
+}
+
+@media (max-width: 640px) {
+  .resume-pdf {
+    height: 60vh;
+    min-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-svg-scan {
+    animation: none;
+    display: none;
+  }
+}
+
