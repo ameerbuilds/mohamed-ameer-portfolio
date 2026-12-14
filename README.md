@@ -1,4 +1,4 @@
-﻿# Mohamed Ameer | Obsidian Infrastructure
+# Mohamed Ameer | Obsidian Infrastructure
 
 A cinematic, interactive engineering portfolio focused on DevOps,
 Linux Administration, AWS Cloud and Infrastructure Automation.
@@ -13,7 +13,7 @@ https://mohamed-ameer-portfolio.vercel.app/
 - Interactive infrastructure network
 - Interactive command-line terminal
 - Engineer Identity Dashboard
-- Technical Universe with 42 skills across 6 domains
+- Technical Universe with six skill domains
 - Animated engineering project showcase
 - Professional career timeline
 - Certificate gallery with PDF previews
@@ -47,6 +47,21 @@ https://mohamed-ameer-portfolio.vercel.app/
 | Primary Text | #F1F5F9 |
 
 ## Featured Projects
+
+### OpsDesk - Cloud-Native IT Service Desk
+
+- MERN application with three role-based portals.
+- Ticket management, incidents, SLA tracking and notifications.
+- Docker Compose local deployment.
+- Prometheus, Grafana and Alertmanager integration.
+- Automatic monitoring incident creation.
+- Three successful hosted GitHub Actions CI jobs.
+- Terraform configuration validation and Ansible lab verification.
+
+Private source repository. Local deployment verified.
+AWS production deployment has not been performed.
+
+### Other Engineering Projects
 
 1. DWA - Docker Web Academy
 2. Linux Server Health Monitoring and Auto-Recovery System

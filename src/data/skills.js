@@ -1,4 +1,4 @@
-﻿export const skillGroups = [
+export const skillGroups = [
   {
     category: "AWS Cloud",
     short: "AWS",
@@ -53,8 +53,14 @@
       "Jenkins",
       "Docker",
       "Kubernetes",
-      "Ansible",
-      "Terraform",
+      "Ansible (Basic)",
+      "Terraform (Basic)",
+      "Docker Compose",
+      "GitHub Actions",
+      "Prometheus",
+      "Grafana",
+      "Alertmanager",
+      "Trivy",
     ],
   },
   {
@@ -76,6 +82,14 @@
       "CSS3",
       "Bootstrap",
       "Material UI (MUI)",
+      "JavaScript",
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "REST APIs",
+      "JWT Authentication",
     ],
   },
   {

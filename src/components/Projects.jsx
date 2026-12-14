@@ -1,4 +1,4 @@
-﻿import { useRef } from "react";
+import { useRef } from "react";
 
 import {
   motion,
@@ -19,6 +19,7 @@ import { projects } from "../data/projects.js";
 import SectionHeading from "./SectionHeading.jsx";
 import DockerArchitecture from "./DockerArchitecture.jsx";
 import ProjectVisual from "./ProjectVisual.jsx";
+import OpsDeskArchitecture from "./OpsDeskArchitecture.jsx";
 
 function TechStack({ stack }) {
   return (
@@ -130,7 +131,9 @@ function ProjectCard({ project, index, total }) {
 
             <div className="min-w-0">
 
-              {project.featured ? (
+              {project.name.startsWith("OpsDesk") ? (
+                <OpsDeskArchitecture />
+              ) : project.featured ? (
                 <DockerArchitecture />
               ) : (
                 <ProjectVisual name={project.name} />
@@ -159,6 +162,12 @@ function ProjectCard({ project, index, total }) {
               </p>
 
               <TechStack stack={project.stack} />
+
+              {project.availability && (
+                <p className="mt-5 font-mono text-xs text-acid">
+                  {project.availability}
+                </p>
+              )}
 
               {project.live && (
                 <a

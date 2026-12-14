@@ -1,5 +1,30 @@
 export const projects = [
   {
+    "icon": "Server",
+    "name": "OpsDesk - Cloud-Native IT Service Desk",
+    "featured": true,
+    "category": "FULL STACK / DEVOPS / OBSERVABILITY",
+    "description": "A MERN-based IT service desk and incident management system featuring employee, support engineer and administrator portals, JWT authentication, role-based access control, SLA tracking and automated monitoring incidents. Verified local Docker deployment, 43 completed development tasks, three successful hosted CI jobs and a 13-panel Grafana dashboard.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "Terraform",
+      "Ansible",
+      "Prometheus",
+      "Grafana",
+      "Alertmanager",
+      "Trivy"
+    ],
+    "availability": "Local demonstration verified | Private source repository"
+  },
+  {
     "icon": "Docker",
     "name": "DWA - Docker Web Academy",
     "featured": true,
@@ -16,7 +41,7 @@ export const projects = [
     "live": "https://dwa-docker-labs.vercel.app/"
   },
   {
-    "icon": "🐧",
+    "icon": "ðŸ§",
     "name": "Linux Server Health Monitoring and Auto-Recovery System",
     "description": "Developed a Linux server monitoring project to check memory and disk usage, record system health information in log files, and schedule recurring checks using systemd services and timers. Tested service-failure scenarios and verified recovery behavior through system logs.",
     "stack": [
@@ -28,7 +53,7 @@ export const projects = [
     ]
   },
   {
-    "icon": "🔄",
+    "icon": "ðŸ”„",
     "name": "RHEL 8 to RHEL 9 Migration",
     "description": "Practised the RHEL 8 to RHEL 9 migration process, focusing on migration prerequisites, system compatibility checks, and post-migration verification.",
     "stack": [
@@ -40,7 +65,7 @@ export const projects = [
     ]
   },
   {
-    "icon": "🚀",
+    "icon": "ðŸš€",
     "name": "Developer Portfolio",
     "description": "I built this portfolio to bring my projects, technical skills, and learning journey together in one place. It features a responsive layout, animated interactions, an interactive terminal, and a contact form so visitors can learn more about my work and get in touch.",
     "stack": [
@@ -50,17 +75,6 @@ export const projects = [
       "JavaScript",
       "Vite",
       "EmailJS"
-    ]
-  },
-  {
-    "icon": "🍔",
-    "name": "Online Food Ordering System",
-    "description": "A console-based food ordering system built in C around a simple restaurant ordering workflow. It focuses on handling menu items and orders, organizing data, and storing information in files. Working on this project helped me practise core programming concepts and structured data handling.",
-    "stack": [
-      "C Programming",
-      "Data Structures",
-      "File Handling",
-      "Windows API"
     ]
   }
 ];

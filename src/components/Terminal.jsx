@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const COMMANDS = {
@@ -77,8 +77,8 @@ Note: Experience varies by tool; see my projects for context.`,
     Interactive Docker and DevOps Labs
     https://dwa-docker-labs.vercel.app/
 
-03. Online Food Ordering System
-    C programming, data structures, file handling
+03. OpsDesk - Cloud-Native IT Service Desk
+    MERN Stack, Docker, CI/CD, Prometheus, Grafana, Incident Management
 
 Scroll to the Projects section for more details.`,
 
