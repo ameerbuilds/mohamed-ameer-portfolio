@@ -24,3 +24,5 @@ dist/
 *.pfx
 Thumbs.db
 coverage/
+.vercel
+.env*
