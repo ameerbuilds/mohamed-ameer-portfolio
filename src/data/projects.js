@@ -4,7 +4,7 @@ export const projects = [
       "name":  "OpsDesk - Cloud-Native IT Service Desk",
       "featured":  true,
       "category":  "FULL STACK / DEVOPS / OBSERVABILITY",
-      "description":  "A cloud-native MERN IT service desk and incident management system featuring employee, support engineer and administrator portals, JWT authentication, role-based access control, SLA tracking and automated monitoring incidents. Deployed on Vercel with MongoDB Atlas and verified through 12 live API tests. Local Docker deployment includes Prometheus, Alertmanager and a 13-panel Grafana dashboard, supported by GitHub Actions CI/CD, Terraform and Ansible.",
+      "description":  "A cloud-native MERN IT service desk with employee, support engineer and administrator portals, secure JWT authentication, role-based access control, SLA tracking and automated notifications. Deployed on Vercel with MongoDB Atlas and verified through 63 live functional assertions covering the complete incident lifecycle. Local Docker monitoring includes Prometheus, Alertmanager, automated incident creation and 13 Grafana panels, supported by GitHub Actions CI/CD, Terraform and Ansible.",
       "stack":  [
                     "React",
                     "JavaScript",
@@ -24,8 +24,8 @@ export const projects = [
                     "Vercel",
                     "MongoDB Atlas"
                 ],
-      "availability":  "Live cloud demonstration | Private source repository | Authorized login required",
-      "live":  "https://opsdesk-peach.vercel.app"
+      "availability":  "Live cloud deployment verified | Private source | Authorized demo access",
+      "live":  "https://opsdesk-peach.vercel.app/"
   },
   {
     "icon": "Docker",

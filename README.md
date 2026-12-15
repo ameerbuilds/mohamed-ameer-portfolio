@@ -58,7 +58,17 @@ https://mohamed-ameer-portfolio.vercel.app/
 - Three successful hosted GitHub Actions CI jobs.
 - Terraform configuration validation and Ansible lab verification.
 
-Private source repository. Local deployment verified.
+Live application: https://opsdesk-peach.vercel.app/
+
+- Vercel deployment with MongoDB Atlas.
+- 63 live functional assertions passed across 10 stages.
+- Complete incident lifecycle verified.
+- Three role-based portals and session revocation verified.
+- 11 hosted rate-limit identity unit tests passed.
+- Local monitoring with 13 Grafana panels.
+
+Private source repository. Authorized demo login required.
+Continuous monitoring and SLA escalation are local deployment features.
 AWS production deployment has not been performed.
 
 ### Other Engineering Projects
@@ -67,7 +77,6 @@ AWS production deployment has not been performed.
 2. Linux Server Health Monitoring and Auto-Recovery System
 3. RHEL 8 to RHEL 9 Migration
 4. Developer Portfolio
-5. Online Food Ordering System
 
 Docker Web Academy:
 https://dwa-docker-labs.vercel.app/

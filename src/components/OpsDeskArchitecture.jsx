@@ -13,7 +13,7 @@ export default function OpsDeskArchitecture() {
       <div className="absolute inset-0 grid-overlay opacity-40" />
 
       <div className="relative mb-5 font-mono text-xs tracking-widest text-acid">
-        OPSDESK / SYSTEM ARCHITECTURE
+        OPSDESK / APPLICATION AND LOCAL MONITORING
       </div>
 
       <svg
@@ -79,9 +79,9 @@ export default function OpsDeskArchitecture() {
 
       <div className="relative grid grid-cols-3 gap-2">
         {[
-          ["43/43", "TASKS"],
+          ["63/63", "LIVE ASSERTIONS"],
           ["3/3", "CI JOBS"],
-          ["13", "GRAFANA PANELS"]
+          ["13", "LOCAL GRAFANA PANELS"]
         ].map(([value, label]) => (
           <div key={label} className="rounded-lg border border-line bg-panel p-3 text-center">
             <div className="text-lg font-bold text-acid">{value}</div>
@@ -91,7 +91,7 @@ export default function OpsDeskArchitecture() {
       </div>
 
       <p className="relative mt-4 text-center font-mono text-[10px] text-muted">
-        LOCAL DEPLOYMENT VERIFIED
+        VERCEL + ATLAS LIVE / MONITORING LOCAL
       </p>
     </div>
   );
