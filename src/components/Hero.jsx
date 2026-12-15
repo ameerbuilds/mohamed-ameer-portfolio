@@ -1,6 +1,6 @@
-﻿import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Download, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowUpRight, Terminal as TerminalIcon } from "lucide-react";
 import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import { profile } from "../data/profile.js";
 import Terminal from "./Terminal.jsx";
@@ -126,13 +126,10 @@ export default function Hero() {
             </a>
 
             <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               className="btn-outline inline-flex items-center gap-2"
             >
-              Resume
-              <Download size={17} />
+              Contact Me
             </a>
           </div>
 
